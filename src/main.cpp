@@ -7,8 +7,8 @@
 
 Servo steeringServo;
 
-// Centre à définir manuellement
-const int SERVO_CENTER = 90;       // <-- modifie cette valeur selon ton montage
+
+const int SERVO_CENTER = 90;       
 const int SERVO_MIN = SERVO_CENTER - 10;
 const int SERVO_MAX = SERVO_CENTER + 10;
 
@@ -109,13 +109,13 @@ setInterval(()=>{
 void webSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) {
   static int lastServoPos = -1;
   if(type == WStype_TEXT) {
-    int val = atoi((char*)payload);  // valeur du joystick
+    int val = atoi((char*)payload);  
 
     // Deadzone
     if (abs(val) < 2) val = 0;
 
     // Servo limité à ±10° autour du centre
-    int servoPos = SERVO_CENTER + val / 4; // Ajuste la sensibilité si nécessaire
+    int servoPos = SERVO_CENTER + val / 4; 
     servoPos = constrain(servoPos, SERVO_MIN, SERVO_MAX);
 
     if (lastServoPos < 0 || abs(servoPos - lastServoPos) > 0) {
